@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@14 . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-git)",
+      "Bash(npm run build)",
+      "Bash(npx prisma generate)",
+      "Bash(npm install dotenv --legacy-peer-deps)"
+    ]
+  }
+}

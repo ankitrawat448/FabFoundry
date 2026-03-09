@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400;1,600&family=Jost:wght@200;300;500&family=DM+Mono:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest: #1A2B1F;
+  --deep-forest: #0F1A12;
+  --fern: #3A6647;
+  --brass: #B8933A;
+  --brass-light: #D4AA55;
+  --brass-deep: #8A6D28;
+  --cream: #F5F0E8;
+  --stone: #9A9488;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--deep-forest);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.018;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(184, 147, 58, 0.4) 3px,
+      rgba(184, 147, 58, 0.4) 4px
+    );
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Cormorant Garamond', serif; }
+  .font-ui { font-family: 'Jost', sans-serif; }
+  .font-mono-dm { font-family: 'DM Mono', monospace; }
+
+  .text-brass { color: var(--brass); }
+  .text-brass-light { color: var(--brass-light); }
+  .text-cream { color: var(--cream); }
+  .text-stone { color: var(--stone); }
+  .text-fern { color: var(--fern); }
+
+  .bg-forest { background-color: var(--forest); }
+  .bg-deep-forest { background-color: var(--deep-forest); }
+  .bg-fern { background-color: var(--fern); }
+  .bg-brass { background-color: var(--brass); }
+
+  .border-brass { border-color: var(--brass); }
+  .border-fern { border-color: var(--fern); }
+  .border-brass-deep { border-color: var(--brass-deep); }
+  .border-stone { border-color: var(--stone); }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .brass-glow { box-shadow: 0 0 30px rgba(184, 147, 58, 0.2); }
+  .brass-glow-sm { box-shadow: 0 0 15px rgba(184, 147, 58, 0.15); }
+
+  .hero-glow {
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(58, 102, 71, 0.35) 0%, transparent 70%);
+  }
+
+  .layer-lines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 5px,
+      rgba(184, 147, 58, 0.04) 5px,
+      rgba(184, 147, 58, 0.04) 6px
+    );
+  }
+
+  .card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  .brass-border-animate { position: relative; }
+  .brass-border-animate::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--brass);
+    transition: width 0.3s ease;
+  }
+  .brass-border-animate:hover::after { width: 100%; }
+
+  @keyframes brass-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(184, 147, 58, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(184, 147, 58, 0); }
+  }
+  .brass-pulse { animation: brass-pulse 2s ease-in-out infinite; }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .spin-slow { animation: spin-slow 2s linear infinite; }
+
+  @keyframes progress-indeterminate {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(400%); }
+  }
+  .progress-bar { animation: progress-indeterminate 1.5s ease-in-out infinite; }
+
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .accordion-content.open { max-height: 400px; }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up { animation: fade-in-up 0.6s ease forwards; }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--deep-forest); }
+::-webkit-scrollbar-thumb { background: var(--fern); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brass-deep); }
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+textarea,
+select {
+  background-color: rgba(26, 43, 31, 0.5);
+  border: 1px solid rgba(58, 102, 71, 0.4);
+  color: var(--cream);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type='text']:focus,
+input[type='email']:focus,
+input[type='password']:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--brass);
+  box-shadow: 0 0 0 2px rgba(184, 147, 58, 0.15);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--stone);
+  opacity: 0.7;
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+input[type='range']::-webkit-slider-track {
+  background: rgba(58, 102, 71, 0.4);
+  height: 4px;
+  border-radius: 2px;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--brass);
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+}
